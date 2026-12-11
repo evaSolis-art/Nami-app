@@ -12,17 +12,12 @@ import {
 } from '../types/nami';
 
 export const NAMI_IMAGES = {
-  familia:
-    'https://lh3.googleusercontent.com/aida/ALJJyrALiLxQ1lG3ebXz-93ZxUsK-VpFfIrJyhvxMjCOZi69g3asqd3z4j9rmiOkIy4JGYbIV6K2DTpqQaz72hYnObOrkXC6LFgHVWHPypwtV0jaFDhEtwALnL-IYH7nioI91I1J_v6E1CV9M8AYw4b9PalIr2C5e_kXcSk8e1uVukpd9QHWKAZTFI7Pb9SEiEO1X8MvUa8eutyZjJUCE0BXfQRqBPFVEeEAbSWzvgmAdcRhDcRDb_JkdtCg',
-  lucas:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDCs56p0flag7zw81r3jmmoLjdwKs6UW1TFlERpudCGmVIBW_haZg_By3z-5JQ6CjdIPz8MlHve3Ji6oEs92EZP8WdiBf2nUsU6N2hQT_LS6aSN8A_MH-DNynUGmJhb9GanSLKmuTgr8ZBwX7-BCnok8YmCgCBmO1JTpBnXFEPGrkYpJTwAjvLjUtbuPLM6-phOreIWqYutzGuZeyIV6WMlSQxp3jQNS2SgIkwL4L71JIu3g-8',
+  familia: '/images/avatar_familia.jpg',
+  lucas: '/images/avatar_lucas.jpg',
   mascotLogo: '/assets/aistudio/nami_logo_7063aab5.png',
-  roberto:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDO-RahJUSdSCkleUd1evE85WgCBprEY8hXq5khfarX4ZjTgTmM79PZ-uLj_Ypj7L_Zct9476x-8w0Roj1VWm_jUBCXelqGghcab0DIwQzs4Up9ngw2cAEpGjvmYucADihZqCK28hcyIr8Pamm2r1dRPZ2N3CKeWIyNckV73S-YnTKf4LHVDQMCmyciQAN067nCIHKBKx3px4KP0YKPk7adikh3kaDSRCmgDZbKTbCea2UkgbagkCg',
-  maria:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCcxFCihfsnROfyt5ZKrEcHif31ORsVJNSaJiCBV0K1Lkkjt0d0RwpKUGOwHyhA6WJbUWfMeBUYOB777pOz_z3KXbKLr6bO3q8j0EDENERiZfO5b3JrZcAgnMcJ-hebxyybqQszhL201LlmnUJ40kHSs16J49xKQvSM1fQd9kc1Cxag57VOy8AbCmBaBZazeqrSTDTmWjH8PawM4_xg9Kh_0VfYx8k65kISbrtFeKZ3XeFx3RJb',
-  trexPuzzle:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBoOCajyGvhLfHfOiJUT12HtugU3n_pgUsj7JO6atrOBQPQYldsS68q2blB4eWTKfTD5c9pSJkC3snYbGxBZsxU223nW2tayLFgrCy0J8qwC6sh6maj8T48RrF61C1WOuTAIEtvYQ1lItcGpx5xiYmIH3KszTvN8TZQUQRFKaFeVGT-R6AG6jMYpa5zhEph5FxIAOvVati46vOuoW4jia6k1LR3YTU3B7-NIi4_rAFAEKiPLg',
+  roberto: '/images/avatar_roberto.jpg',
+  maria: '/images/avatar_maria.jpg',
+  trexPuzzle: '/images/trex_puzzle.jpg',
 } as const;
 
 export const WEEK_DAYS = [

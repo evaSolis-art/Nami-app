@@ -61,7 +61,15 @@ export default function App() {
   );
 
   const [posts, setPosts] = useState<ForumPost[]>(() =>
-    readStored('nami_posts', INITIAL_POSTS)
+    readStored('nami_posts', INITIAL_POSTS).map((p) => {
+      if (p.avatar && p.avatar.startsWith('http')) {
+        if (p.id === 'post-maria') return { ...p, avatar: NAMI_IMAGES.maria };
+        if (p.id === 'post-roberto')
+          return { ...p, avatar: NAMI_IMAGES.roberto };
+        return { ...p, avatar: NAMI_IMAGES.familia };
+      }
+      return p;
+    })
   );
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>(() =>
     readStored('nami_chat_messages', INITIAL_CHAT_MESSAGES)
