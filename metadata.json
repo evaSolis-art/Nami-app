@@ -1,0 +1,6 @@
+{
+  "name": "Nami — Calma y Organización Familiar",
+  "description": "Espacio de calma, rutinas visuales, organización de turnos, comunidad y actividades sensoriales para familias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

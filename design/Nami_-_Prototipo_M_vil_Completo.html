@@ -1,0 +1,1379 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nami - Prototipo Móvil Completo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d7e03c4849dffd4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'nami-teal': '#006884',
+        'nami-teal-soft': '#DFF4FF',
+        'nami-sky': '#5CA2C6',
+        'nami-violet': '#4C44A2',
+        'nami-violet-soft': '#EEF0FA',
+        'nami-orange': '#C94B00',
+        'nami-orange-bright': '#F06A14',
+        'success': '#0B704B',
+        'success-soft': '#DCF5EA',
+        'warning': '#A24E0B',
+        'warning-soft': '#FFF0E2',
+        'light-primary': '#006884',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DFF4FF',
+        'light-on-primary-container': '#003545',
+        'light-secondary': '#4C44A2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FA',
+        'light-on-secondary-container': '#2A1F7F',
+        'light-tertiary': '#C94B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#562000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-dim': '#E6ECEF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F8',
+        'light-surface-container': '#E9F0F4',
+        'light-surface-container-high': '#E0E8ED',
+        'light-surface-container-highest': '#D5E0E6',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DBE4E9',
+        'light-on-surface-variant': '#4F5B62',
+        'light-outline': '#6F787D',
+        'light-outline-variant': '#D5E1E8',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#86D0F0',
+        'dark-primary': '#86D0F0',
+        'dark-on-primary': '#003545',
+        'dark-primary-container': '#004D63',
+        'dark-on-primary-container': '#DFF4FF',
+        'dark-secondary': '#C5C0FF',
+        'dark-on-secondary': '#2A1F7F',
+        'dark-secondary-container': '#413997',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#FFB693',
+        'dark-on-tertiary': '#562000',
+        'dark-tertiary-container': '#7A3000',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#272C2F',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#3F484D',
+        'dark-on-surface-variant': '#BFC8CD',
+        'dark-outline': '#899297',
+        'dark-outline-variant': '#3F484D',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#006884',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Varela+Round&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div id="app-shell" class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface relative">
+
+    <!-- ==================== SHARED FAMILY HEADER ==================== -->
+    <header id="family-header" class="hidden sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <button type="button" data-go="perfil-familia" class="flex items-center gap-gutter-md text-left">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrALiLxQ1lG3ebXz-93ZxUsK-VpFfIrJyhvxMjCOZi69g3asqd3z4j9rmiOkIy4JGYbIV6K2DTpqQaz72hYnObOrkXC6LFgHVWHPypwtV0jaFDhEtwALnL-IYH7nioI91I1J_v6E1CV9M8AYw4b9PalIr2C5e_kXcSk8e1uVukpd9QHWKAZTFI7Pb9SEiEO1X8MvUa8eutyZjJUCE0BXfQRqBPFVEeEAbSWzvgmAdcRhDcRDb_JkdtCg" alt="Familia Cardoso" class="w-10 h-10 rounded-full object-cover border-2 border-light-primary-container" data-stitch-original-src="df3046e65c12e7ce===../../images/avatar_familia.jpg">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-nami-teal">Hola, Familia Cardoso</span>
+      </button>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="notif-btn" type="button" aria-label="Notificaciones" class="relative w-10 h-10 rounded-full flex items-center justify-center hover:bg-light-surface-container-low text-light-on-surface transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-nami-orange-bright absolute top-2 right-2"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SHARED CHILD HEADER ==================== -->
+    <header id="child-header" class="hidden sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="child-back-btn" type="button" aria-label="Volver" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-surface-container-low text-light-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </button>
+        <div>
+          <h1 id="child-header-title" data-design-text-token="title-lg" class="font-title text-title-lg text-nami-teal">Perfil de Lucas</h1>
+          <p id="child-header-sub" class="hidden font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span id="child-header-badge" class="hidden px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Pincel suave</span>
+        <button type="button" data-go="perfil-lucas" aria-label="Ir al perfil de Lucas" class="rounded-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCs56p0flag7zw81r3jmmoLjdwKs6UW1TFlERpudCGmVIBW_haZg_By3z-5JQ6CjdIPz8MlHve3Ji6oEs92EZP8WdiBf2nUsU6N2hQT_LS6aSN8A_MH-DNynUGmJhb9GanSLKmuTgr8ZBwX7-BCnok8YmCgCBmO1JTpBnXFEPGrkYpJTwAjvLjUtbuPLM6-phOreIWqYutzGuZeyIV6WMlSQxp3jQNS2SgIkwL4L71JIu3g-8" alt="Lucas" class="w-9 h-9 rounded-full object-cover border-2 border-light-primary" data-stitch-original-src="3809b0b5e4302401===../../images/avatar_lucas.jpg">
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 1: BIENVENIDO A NAMI ==================== -->
+    <section data-view="bienvenido" class="view-pane flex-1 flex flex-col justify-between px-page-margin py-gutter-xl">
+      <div class="flex-1 flex flex-col justify-center">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col items-center text-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDs6zcC-4_56b6HuPf-R68UdLDmEk8_hM1B3jHGuDY4lcAwkkUrlNjC1CquIrhqT56Vq_vQsESZyYRDNsqpzBq60lstQUAKSWZcqjF_glvtDnHvc4zKbwqmllVzn5AG45Up7x9kt6IPVc6ebRfNpp5ttSLcszAmHF_lQdBfBZ8HvSelZ28KPl93pB1Das-MsQAvJ73-9RwsdIYsLrGmC7Xs9mIMILv0I5pVEbgBPLVyoifqO7MWM_IyAg" alt="Mascota y logo de Nami" class="w-36 h-36 object-contain rounded-lg" data-stitch-original-src="211f7f3f78f4d604===../../images/nami_mascot_logo.jpg">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-nami-teal text-balance">Bienvenido a Nami</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Tu espacio de calma y organización.</p>
+          </div>
+
+          <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email o Usuario</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-gutter-md text-light-on-surface-variant flex items-center">
+                  <span class="material-symbols-outlined text-title-md">person</span>
+                </span>
+                <input type="email" value="ejemplo@nami.com" placeholder="ejemplo@nami.com" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-10 pr-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+              </div>
+            </label>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="login-password" class="font-label text-label-md text-light-on-surface">
+                <span data-design-text-token="label-md">Contraseña</span>
+              </label>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-gutter-md text-light-on-surface-variant flex items-center">
+                  <span class="material-symbols-outlined text-title-md">lock</span>
+                </span>
+                <input id="login-password" type="password" value="nami12345" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-10 pr-10 py-gutter-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:ring-1 focus:ring-light-primary">
+                <button id="toggle-password" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-gutter-md text-light-on-surface-variant hover:text-light-primary flex items-center">
+                  <span id="eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <div class="flex justify-end pt-gutter-xs">
+                <button id="forgot-btn" type="button" class="font-label text-label-md text-light-primary hover:underline">¿Olvidaste tu contraseña?</button>
+              </div>
+            </div>
+
+            <button type="button" data-go="inicio" class="w-full inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md rounded-md shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Acceder</span>
+            </button>
+          </form>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex-1 h-px bg-light-outline-variant"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">O accede con</span>
+            <div class="flex-1 h-px bg-light-outline-variant"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <button type="button" data-go="inicio" class="flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Google</span>
+            </button>
+            <button type="button" data-go="inicio" class="flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface" aria-hidden="true">phone_iphone</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">iOS</span>
+            </button>
+          </div>
+
+          <p class="text-center font-body text-body-md text-light-on-surface-variant">
+            ¿No tienes cuenta?
+            <button id="register-btn" type="button" class="font-label text-label-lg text-light-primary hover:underline ml-gutter-xs">Regístrate</button>
+          </p>
+        </div>
+      </div>
+
+      <footer class="pt-gutter-lg text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant italic">&#34;Dando vida a tus rutinas con amor y cuidado.&#34;</p>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 2: INICIO ==================== -->
+    <section data-view="inicio" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Próximo Turno</h2>
+        <button type="button" data-go="organizacion" class="w-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:bg-light-surface-container-low transition-colors flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-14 h-16 rounded-md bg-light-primary-container text-light-on-primary-container flex flex-col items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">OCT</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">12</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Fonoaudiología</span>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Dra. Clara Méndez</p>
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">15:30 hs</span>
+              </div>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Actividades de Hoy</h2>
+          <span id="today-count" data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">2 de 3 completas</span>
+        </div>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">extension</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Juegos Cognitivos</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Memoria y atención visual</p>
+              </div>
+            </div>
+            <button id="toggle-activity-btn" type="button" aria-label="Marcar actividad como completa" class="w-9 h-9 rounded-full flex items-center justify-center text-light-primary hover:bg-light-primary-container transition-colors">
+              <span id="activity-check-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+            </button>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="daily-progress-bar" class="h-full bg-light-primary rounded-full transition-all duration-surface-enter" style="width: 66%;"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Progreso diario</span>
+              <span id="daily-progress-pct" data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">66%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Comunidad</h2>
+          <button type="button" data-go="comunidad" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Ver todo</button>
+        </div>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDO-RahJUSdSCkleUd1evE85WgCBprEY8hXq5khfarX4ZjTgTmM79PZ-uLj_Ypj7L_Zct9476x-8w0Roj1VWm_jUBCXelqGghcab0DIwQzs4Up9ngw2cAEpGjvmYucADihZqCK28hcyIr8Pamm2r1dRPZ2N3CKeWIyNckV73S-YnTKf4LHVDQMCmyciQAN067nCIHKBKx3px4KP0YKPk7adikh3kaDSRCmgDZbKTbCea2UkgbagkCg" alt="Roberto G." class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="a69b4e6fc1881ebc===../../images/avatar_roberto.jpg">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Roberto G.</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">• Hace 2h</span>
+          </div>
+          <button type="button" data-go="comunidad" class="text-left">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">¿Alguien tiene recomendaciones de especialistas en integración sensorial en zona...</p>
+          </button>
+          <div class="flex items-center gap-gutter-lg text-light-on-surface-variant">
+            <button type="button" data-go="comunidad" class="flex items-center gap-gutter-xs hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">12 respuestas</span>
+            </button>
+            <button id="like-post-btn" type="button" class="flex items-center gap-gutter-xs hover:text-light-primary">
+              <span id="like-post-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+              <span id="like-post-count" data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">8</span>
+            </button>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tendencia en #CuidadoDiario</span>
+            <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">trending_up</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ORGANIZACIÓN ==================== -->
+    <section data-view="organizacion" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Calendario Semanal</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">DICIEMBRE 2026</span>
+        </div>
+        <div class="grid grid-cols-6 gap-gutter-sm">
+          <button type="button" class="day-btn flex flex-col items-center py-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">LUN</span><span class="font-title text-title-md tabular-nums">10</span></button>
+          <button type="button" class="day-btn flex flex-col items-center py-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">MAR</span><span class="font-title text-title-md tabular-nums">11</span></button>
+          <button type="button" class="day-btn flex flex-col items-center py-gutter-md rounded-lg border border-light-primary bg-light-primary text-light-on-primary shadow-sm"><span class="font-label text-label-sm">MIE</span><span class="font-title text-title-md tabular-nums">12</span></button>
+          <button type="button" class="day-btn flex flex-col items-center py-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">JUE</span><span class="font-title text-title-md tabular-nums">13</span></button>
+          <button type="button" class="day-btn flex flex-col items-center py-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">VIE</span><span class="font-title text-title-md tabular-nums">14</span></button>
+          <button type="button" class="day-btn flex flex-col items-center py-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"><span class="font-label text-label-sm text-light-on-surface-variant">SAB</span><span class="font-title text-title-md tabular-nums">15</span></button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Próximos Turnos</h2>
+        <div id="appointments-list" class="flex flex-col gap-gutter-md">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Organización</span>
+              <span id="badge-turno-1" data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span> CONFIRMAR
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Fonoaudiología</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">schedule</span>
+                <span class="tabular-nums">09:30 - Dr. Martínez</span>
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm">
+              <button id="confirm-btn-1" type="button" class="flex-1 bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg hover:opacity-95">
+                <span data-design-text-token="label-lg">Confirmar asistencia</span>
+              </button>
+              <button type="button" aria-label="Más opciones" class="w-11 h-11 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-warning-soft text-warning font-label text-label-sm">Organización</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-soft text-warning font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span> CONFIRMADO
+              </span>
+            </header>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Psicopedagogía</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">14:00 - Lic. Clara Gómez</p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-success-soft text-success font-label text-label-sm">Organización</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-soft text-success font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span> COMPLETADO
+              </span>
+            </header>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Terapia Ocupacional</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ayer, 16:30 - Lic. Rossi</p>
+          </article>
+        </div>
+      </div>
+
+      <section class="bg-nami-sky text-light-on-primary-container rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Tu semana está al día</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">Has completado el 80% de tus objetivos de organización para esta semana. ¡Buen trabajo!</p>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest/45 rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span id="pending-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">PENDIENTES</span>
+          </div>
+          <div class="bg-light-surface-container-lowest/45 rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span id="completed-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">48</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">COMPLETADOS</span>
+          </div>
+        </div>
+      </section>
+
+      <button id="add-turno-fab" type="button" aria-label="Agregar nuevo turno" class="fixed bottom-20 right-4 z-30 w-14 h-14 rounded-full bg-light-tertiary text-light-on-tertiary shadow-md flex items-center justify-center hover:opacity-95 active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </button>
+    </section>
+
+    <!-- ==================== VIEW 4: COMUNIDAD ==================== -->
+    <section data-view="comunidad" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <div class="relative flex items-center">
+        <span aria-hidden="true" class="absolute left-gutter-md text-light-on-surface-variant flex items-center">
+          <span class="material-symbols-outlined text-title-md">search</span>
+        </span>
+        <input id="community-search" type="search" placeholder="Buscar en foro, chats o consejos..." class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-lg py-gutter-md font-body text-body-md">
+      </div>
+
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" data-pill="foro" class="top-pill shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">Foro</button>
+        <button type="button" data-pill="chats" class="top-pill shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Chats</button>
+        <button type="button" data-pill="profesionales" class="top-pill shrink-0 px-gutter-lg py-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Recomendaciones</button>
+      </div>
+
+      <section class="bg-light-secondary-container rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Conecta y Comparte</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-container text-pretty">Espacio seguro para familias, dudas y apoyo profesional.</p>
+        </div>
+        <div class="w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">forum</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Foro</h3>
+        </div>
+        <button id="open-post-modal" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span> Publicar
+        </button>
+      </div>
+
+      <div id="posts-container" class="flex flex-col gap-gutter-md">
+        <article class="searchable-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcxFCihfsnROfyt5ZKrEcHif31ORsVJNSaJiCBV0K1Lkkjt0d0RwpKUGOwHyhA6WJbUWfMeBUYOB777pOz_z3KXbKLr6bO3q8j0EDENERiZfO5b3JrZcAgnMcJ-hebxyybqQszhL201LlmnUJ40kHSs16J49xKQvSM1fQd9kc1Cxag57VOy8AbCmBaBZazeqrSTDTmWjH8PawM4_xg9Kh_0VfYx8k65kISbrtFeKZ3XeFx3RJb" alt="María R." class="w-10 h-10 rounded-full object-cover" data-stitch-original-src="3143eef795e8ea92===../../images/avatar_maria.jpg">
+              <div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">María R.</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hace 15 min</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-secondary font-label text-label-sm">Terapia</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">¿Alguien tiene experiencia reciente con <strong class="text-light-secondary">DIR/Floortime</strong>? Mi hijo empezó esta semana.</p>
+          <div class="flex items-center gap-gutter-lg text-light-on-surface-variant">
+            <span class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble</span> 12 respuestas</span>
+            <button type="button" class="forum-like-btn flex items-center gap-gutter-xs hover:text-light-error">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span> <span>24</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Grupos -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+          </div>
+          <div>
+            <h4 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Familias TEA 6 a 10 años</h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">142 miembros · Activo hoy</p>
+          </div>
+        </div>
+        <button id="join-group-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md"><span>Unirme</span></button>
+      </article>
+
+      <!-- Accordions -->
+      <div class="flex flex-col gap-gutter-md">
+        <div class="searchable-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm overflow-hidden">
+          <button type="button" data-acc="consejos" class="acc-toggle w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span></span>
+              <div><h4 class="font-title text-title-sm text-light-on-surface">Consejos de usuarios</h4><p class="font-body text-body-sm text-light-on-surface-variant">Comida, hábitos, gustos y más</p></div>
+            </div>
+            <span class="acc-icon material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="acc-consejos" class="hidden px-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button type="button" data-tip="comida" class="tip-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Comida</button>
+              <button type="button" data-tip="habitos" class="tip-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">Hábitos</button>
+              <button type="button" data-tip="gustos" class="tip-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">Gustos</button>
+              <button type="button" data-tip="sensorial" class="tip-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">Sensorial</button>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between"><span id="tip-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-soft text-warning font-label text-label-sm">Comida</span><span id="tip-author" class="font-body text-body-sm text-light-on-surface-variant">Por Clara T.</span></div>
+              <p id="tip-text" class="font-body text-body-md text-light-on-surface">Usar platos con divisiones evita que los sabores y texturas se mezclen; da tranquilidad al probar alimentos nuevos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="searchable-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm overflow-hidden">
+          <button type="button" data-acc="faq" class="acc-toggle w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">help</span></span>
+              <div><h4 class="font-title text-title-sm text-light-on-surface">Preguntas frecuentes</h4><p class="font-body text-body-sm text-light-on-surface-variant">Dudas comunes de familias</p></div>
+            </div>
+            <span class="acc-icon material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="acc-faq" class="hidden px-gutter-lg pb-gutter-lg flex flex-col gap-gutter-sm">
+            <h5 class="font-title text-title-sm text-light-on-surface">¿Cómo anticipar cambios de rutina sin generar ansiedad?</h5>
+            <p class="font-body text-body-md text-light-on-surface-variant">Avísale con apoyos visuales o pictogramas al menos 15 minutos antes, explicando qué actividad termina y cuál sigue de forma concreta.</p>
+          </div>
+        </div>
+
+        <div class="searchable-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm overflow-hidden">
+          <button type="button" data-acc="historias" class="acc-toggle w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
+              <div><h4 class="font-title text-title-sm text-light-on-surface">Historias reales</h4><p class="font-body text-body-sm text-light-on-surface-variant">Experiencias de otras familias</p></div>
+            </div>
+            <span class="acc-icon material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="acc-historias" class="hidden px-gutter-lg pb-gutter-lg">
+            <div class="bg-light-secondary-container rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <h5 class="font-title text-title-sm text-light-secondary">El primer día de cole sin lágrimas</h5>
+              <p class="font-body text-body-md text-light-on-surface">“Visitamos el aula vacía tres días antes y sacamos fotos de su pupitre. Cuando llegó el lunes, ya sentía el lugar como propio.”</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant">— Sofía M., mamá de Mateo (8 años)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="chats-section" class="searchable-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm overflow-hidden">
+          <button type="button" data-acc="chats" class="acc-toggle w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">chat</span></span>
+              <div><h4 class="font-title text-title-sm text-light-on-surface">Chats</h4><p class="font-body text-body-sm text-light-on-surface-variant">4 conversaciones · 3 mensajes sin leer</p></div>
+            </div>
+            <span class="acc-icon material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="acc-chats" class="hidden px-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-sm border border-light-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">Rutinas y Pictogramas · 18 familias</span>
+                <span class="font-label text-label-sm text-success">En línea</span>
+              </div>
+              <div id="chat-messages" class="flex flex-col gap-gutter-sm max-h-40 overflow-y-auto">
+                <div class="bg-light-surface-container-lowest rounded-md p-gutter-sm border border-light-outline-variant self-start max-w-[85%]">
+                  <p class="font-label text-label-sm text-light-secondary">Laura (mamá de Leo)</p>
+                  <p class="font-body text-body-sm text-light-on-surface">¡Les comparto las tarjetas nuevas para la rutina de la noche!</p>
+                </div>
+                <div class="bg-light-primary text-light-on-primary rounded-md p-gutter-sm self-end max-w-[85%]">
+                  <p class="font-body text-body-sm">¡Gracias Laura! Las vamos a probar hoy con Lucas.</p>
+                </div>
+              </div>
+              <form id="chat-form" class="flex items-center gap-gutter-sm">
+                <input id="chat-input" type="text" placeholder="Escribir un mensaje rápido..." class="flex-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-sm">
+                <button type="submit" aria-label="Enviar mensaje" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">send</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div id="pro-section" class="searchable-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm overflow-hidden">
+          <button type="button" data-acc="pro" class="acc-toggle w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-left">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">badge</span></span>
+              <div><h4 class="font-title text-title-sm text-light-on-surface">Recomendaciones de profesionales</h4><p class="font-body text-body-sm text-light-on-surface-variant">Guías de especialistas verificados</p></div>
+            </div>
+            <span class="acc-icon material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="acc-pro" class="hidden px-gutter-lg pb-gutter-lg">
+            <div class="p-gutter-md rounded-md bg-light-primary-container/40 border border-light-primary-container">
+              <p class="font-title text-title-sm text-light-primary">Lic. Sofía Benítez · Terapia Ocupacional</p>
+              <p class="font-body text-body-sm text-light-on-surface">“Crea un rincón de calma con luz cálida y auriculares suaves para momentos de sobrecarga sensorial.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: PROGRESO DE LUCAS ==================== -->
+    <section data-view="progreso" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+      <div class="bg-nami-sky text-light-on-primary-container rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">SEGUIMIENTO FAMILIAR</span>
+        <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">Progreso de Lucas</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">Resumen diario de sus actividades y preferencias dentro de la app.</p>
+        <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">local_fire_department</span> Racha de 5 días
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">check_circle</span> 4 actividades hoy
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span></span>
+            <span class="font-label text-label-sm text-light-primary tabular-nums">+1 vs. ayer</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">4</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-balance">Actividades realizadas hoy</p>
+          </div>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span></span>
+            <span class="font-label text-label-sm text-light-primary">En app</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">45 min</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Promedio: 38 min/día</p>
+          </div>
+        </article>
+      </div>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between">
+          <div><h3 class="font-title text-title-md text-light-on-surface">Últimos 7 días</h3><p class="font-body text-body-sm text-light-on-surface-variant">Toca un día para ver el detalle</p></div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">Prom. 3.6/día</span>
+        </div>
+        <div class="bg-light-surface-container-low rounded-lg p-gutter-md grid grid-cols-7 gap-gutter-sm items-end h-40">
+          <button type="button" data-info="Lunes: 3 actividades (32 min)" class="bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-light-on-surface-variant">3</span><div class="w-full rounded-t-md bg-nami-sky" style="height: 45%;"></div><span class="font-label text-label-sm text-light-on-surface-variant">Lun</span></button>
+          <button type="button" data-info="Martes: 5 actividades (54 min)" class="bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-light-on-surface-variant">5</span><div class="w-full rounded-t-md bg-light-primary" style="height: 75%;"></div><span class="font-label text-label-sm text-light-on-surface-variant">Mar</span></button>
+          <button type="button" data-info="Miércoles: 4 actividades (40 min)" class="bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-light-on-surface-variant">4</span><div class="w-full rounded-t-md bg-nami-sky" style="height: 60%;"></div><span class="font-label text-label-sm text-light-on-surface-variant">Mié</span></button>
+          <button type="button" data-info="Jueves: 2 actividades (22 min)" class="bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-light-on-surface-variant">2</span><div class="w-full rounded-t-md bg-light-primary-container" style="height: 30%;"></div><span class="font-label text-label-sm text-light-on-surface-variant">Jue</span></button>
+          <button type="button" data-info="Viernes: 4 actividades (41 min)" class="bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-light-on-surface-variant">4</span><div class="w-full rounded-t-md bg-nami-sky" style="height: 60%;"></div><span class="font-label text-label-sm text-light-on-surface-variant">Vie</span></button>
+          <button type="button" data-info="Sábado: 3 actividades (34 min)" class="bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-light-on-surface-variant">3</span><div class="w-full rounded-t-md bg-nami-sky" style="height: 45%;"></div><span class="font-label text-label-sm text-light-on-surface-variant">Sáb</span></button>
+          <button type="button" data-info="Hoy: 4 actividades (45 min)" class="bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end"><span class="font-label text-label-sm text-light-primary">4</span><div class="w-full rounded-t-md bg-nami-orange-bright" style="height: 60%;"></div><span class="font-label text-label-sm text-light-primary">Hoy</span></button>
+        </div>
+        <p id="bar-detail" class="font-body text-body-sm text-light-primary">Hoy: 4 actividades (45 min)</p>
+      </section>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-light-on-surface">Las que más disfruta</h3>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md"><span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></span><div><p class="font-title text-title-sm">Memoria Visual</p><p class="font-body text-body-sm text-light-on-surface-variant">Cognitivo • 12 veces</p></div></div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">95%</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md"><span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">palette</span></span><div><p class="font-title text-title-sm">Dibujo Libre</p><p class="font-body text-body-sm text-light-on-surface-variant">Creativo • 18 min/sesión</p></div></div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">90%</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: PERFIL FAMILIAR ==================== -->
+    <section data-view="perfil-familia" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+      <div>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-nami-teal">Perfil Familiar</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cuenta, configuración y asistencia de la familia</p>
+      </div>
+
+      <button type="button" data-go="perfil-lucas" class="w-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md hover:bg-light-primary-container/30 transition-colors">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCs56p0flag7zw81r3jmmoLjdwKs6UW1TFlERpudCGmVIBW_haZg_By3z-5JQ6CjdIPz8MlHve3Ji6oEs92EZP8WdiBf2nUsU6N2hQT_LS6aSN8A_MH-DNynUGmJhb9GanSLKmuTgr8ZBwX7-BCnok8YmCgCBmO1JTpBnXFEPGrkYpJTwAjvLjUtbuPLM6-phOreIWqYutzGuZeyIV6WMlSQxp3jQNS2SgIkwL4L71JIu3g-8" alt="Lucas" class="w-12 h-12 rounded-full object-cover border-2 border-light-primary-container" data-stitch-original-src="3809b0b5e4302401===../../images/avatar_lucas.jpg">
+          <div>
+            <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Cambiar a Perfil de Lucas</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Acceder a su espacio infantil</p>
+          </div>
+        </div>
+        <div class="w-12 h-7 rounded-full bg-light-surface-container-high p-1 flex items-center">
+          <div class="w-5 h-5 rounded-full bg-light-surface-container-lowest shadow-sm"></div>
+        </div>
+      </button>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant shadow-sm">
+        <div class="p-gutter-md flex items-center gap-gutter-md">
+          <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">family_restroom</span></span>
+          <div><p class="font-body text-body-sm text-light-on-surface-variant">Grupo familiar</p><p class="font-title text-title-sm text-light-on-surface">Laura y Martín Cardoso</p></div>
+        </div>
+        <div class="p-gutter-md flex items-center gap-gutter-md">
+          <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">sentiment_satisfied</span></span>
+          <div><p class="font-body text-body-sm text-light-on-surface-variant">Perfil vinculado</p><p class="font-title text-title-sm text-light-on-surface">Lucas Cardoso • 8 años</p></div>
+        </div>
+        <div class="p-gutter-md flex items-center gap-gutter-md">
+          <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">mail</span></span>
+          <div><p class="font-body text-body-sm text-light-on-surface-variant">Correo de contacto</p><p class="font-title text-title-sm text-light-on-surface">familia.cardoso@nami.com</p></div>
+        </div>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant shadow-sm">
+        <label class="p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+          <div><p class="font-title text-title-sm">Modo calma visual</p><p class="font-body text-body-sm text-light-on-surface-variant">Reduce animaciones y contrastes</p></div>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary border-light-outline-variant">
+        </label>
+        <label class="p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+          <div><p class="font-title text-title-sm">Sonidos suaves</p><p class="font-body text-body-sm text-light-on-surface-variant">Tonos bajos en actividades</p></div>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary border-light-outline-variant">
+        </label>
+        <button type="button" data-go="bienvenido" class="w-full text-left p-gutter-md flex items-center justify-between hover:bg-light-surface-container-low">
+          <span class="font-title text-title-sm text-light-error">Cerrar sesión</span>
+          <span class="material-symbols-outlined text-light-error" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: PERFIL DE LUCAS ==================== -->
+    <section data-view="perfil-lucas" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCs56p0flag7zw81r3jmmoLjdwKs6UW1TFlERpudCGmVIBW_haZg_By3z-5JQ6CjdIPz8MlHve3Ji6oEs92EZP8WdiBf2nUsU6N2hQT_LS6aSN8A_MH-DNynUGmJhb9GanSLKmuTgr8ZBwX7-BCnok8YmCgCBmO1JTpBnXFEPGrkYpJTwAjvLjUtbuPLM6-phOreIWqYutzGuZeyIV6WMlSQxp3jQNS2SgIkwL4L71JIu3g-8" alt="Lucas" class="w-20 h-20 rounded-full object-cover border-4 border-light-primary-container" data-stitch-original-src="3809b0b5e4302401===../../images/avatar_lucas.jpg">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Lucas</h2>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">8 años</span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">TEA (2021)</span>
+        </div>
+      </div>
+
+      <!-- Rutinas Diarias -->
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-title text-title-md text-light-on-surface">Rutinas Diarias</h3>
+          <span id="rutinas-counter" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">2 de 3 listas</span>
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          <article class="routine-card bg-light-surface-container-lowest border border-light-primary-container rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md" data-done="true" data-liked="yes">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md"><span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">clean_hands</span></span><div><h4 class="font-title text-title-sm">Lavarse los dientes</h4><p class="font-body text-body-sm text-light-on-surface-variant">Mañana • 2 minutos</p></div></div>
+              <button type="button" aria-label="Completar" class="routine-check w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></button>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant">¿Te gustó?</span>
+              <div class="flex gap-gutter-xs">
+                <button type="button" data-vote="yes" class="vote-btn px-gutter-md py-gutter-xs rounded-full bg-success-soft text-success font-label text-label-sm">Me gustó</button>
+                <button type="button" data-vote="no" class="vote-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">No me gustó</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="routine-card bg-light-surface-container-lowest border border-light-primary-container rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md" data-done="true" data-liked="yes">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md"><span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">bakery_dining</span></span><div><h4 class="font-title text-title-sm">Desayunar tranquilo</h4><p class="font-body text-body-sm text-light-on-surface-variant">Mañana • Sin apuros</p></div></div>
+              <button type="button" aria-label="Completar" class="routine-check w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></button>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant">¿Te gustó?</span>
+              <div class="flex gap-gutter-xs">
+                <button type="button" data-vote="yes" class="vote-btn px-gutter-md py-gutter-xs rounded-full bg-success-soft text-success font-label text-label-sm">Me gustó</button>
+                <button type="button" data-vote="no" class="vote-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">No me gustó</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="routine-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md" data-done="false" data-liked="no">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md"><span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">backpack</span></span><div><h4 class="font-title text-title-sm">Armar la mochila</h4><p class="font-body text-body-sm text-light-on-surface-variant">Mañana • Paso a paso</p></div></div>
+              <button type="button" aria-label="Completar" class="routine-check w-9 h-9 rounded-full border-2 border-light-outline-variant bg-light-surface-container-lowest text-transparent flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span></button>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-body text-body-sm text-light-on-surface-variant">¿Te gustó?</span>
+              <div class="flex gap-gutter-xs">
+                <button type="button" data-vote="yes" class="vote-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Me gustó</button>
+                <button type="button" data-vote="no" class="vote-btn px-gutter-md py-gutter-xs rounded-full bg-warning-soft text-warning font-label text-label-sm">No me gustó</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Registro de Conducta -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-md text-light-on-surface">1. ¿Cómo estás hoy?</h3>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-mood="¡Qué alegría que estés feliz hoy, Lucas! Sigue así." class="mood-btn p-gutter-md rounded-md border-2 border-light-primary bg-light-primary-container/30 flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-warning" aria-hidden="true">sentiment_very_satisfied</span> Feliz</button>
+          <button type="button" data-mood="Qué lindo estar tranquilo hoy, Lucas. Disfruta tu espacio." class="mood-btn p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-success" aria-hidden="true">sentiment_satisfied</span> Tranquilo</button>
+          <button type="button" data-mood="Está bien sentirse cansado, Lucas. Podemos hacer algo suave." class="mood-btn p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-light-secondary" aria-hidden="true">bedtime</span> Cansado</button>
+          <button type="button" data-mood="Gracias por contarnos, Lucas. Vamos a respirar lento juntos." class="mood-btn p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low flex items-center gap-gutter-sm font-label text-label-lg"><span class="material-symbols-outlined text-light-error" aria-hidden="true">sentiment_dissatisfied</span> Molesto</button>
+        </div>
+        <div class="bg-light-primary-container/40 rounded-lg p-gutter-md flex items-center gap-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+          <p id="mood-feedback" class="font-body text-body-sm text-balance">¡Qué alegría que estés feliz hoy, Lucas! Sigue así.</p>
+        </div>
+      </div>
+
+      <!-- Quick Activities -->
+      <div class="flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-md text-light-on-surface">Actividades que te van a sorprender</h3>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" data-go="pizarra" class="text-left bg-light-surface-container-lowest border border-light-primary-container rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm"><span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">palette</span></span><div><h4 class="font-title text-title-sm">Pizarra creativa</h4><p class="font-body text-body-sm text-light-on-surface-variant">Dibuja lo que sientes</p></div></button>
+          <button type="button" data-go="rompecabezas" class="text-left bg-light-surface-container-lowest border border-light-primary-container rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm"><span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">extension</span></span><div><h4 class="font-title text-title-sm">Rompecabezas</h4><p class="font-body text-body-sm text-light-on-surface-variant">Arma figuras sin apuro</p></div></button>
+          <button type="button" data-go="paso-a-paso" class="text-left bg-light-surface-container-lowest border border-warning-soft rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm"><span class="w-10 h-10 rounded-md bg-warning-soft text-warning flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span></span><div><h4 class="font-title text-title-sm">Paso a paso</h4><p class="font-body text-body-sm text-light-on-surface-variant">Guía visual diaria</p></div></button>
+          <button type="button" data-go="actividades" class="text-left bg-light-surface-container-lowest border border-success-soft rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm"><span class="w-10 h-10 rounded-md bg-success-soft text-success flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">air</span></span><div><h4 class="font-title text-title-sm">Ver todas</h4><p class="font-body text-body-sm text-light-on-surface-variant">Calma y juegos</p></div></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 8: ACTIVIDADES ==================== -->
+    <section data-view="actividades" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <div class="bg-light-primary-container rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-primary-container text-balance">¿Qué quieres hacer hoy, Lucas?</h2>
+          <p class="font-body text-body-sm text-light-on-primary-container text-balance">Elige una actividad para jugar o relajarte a tu ritmo.</p>
+          <span class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm">4 actividades hoy</span>
+        </div>
+        <span class="w-12 h-12 rounded-lg bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">celebration</span></span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" data-cat="all" class="act-filter px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Todas</button>
+        <button type="button" data-cat="calma" class="act-filter px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md">Calma</button>
+        <button type="button" data-cat="juegos" class="act-filter px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md">Juegos</button>
+        <button type="button" data-cat="rutinas" class="act-filter px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-md">Rutinas</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <button type="button" data-cat="calma" data-mini="sonidos" class="act-card text-left bg-light-surface-container-lowest border border-light-primary-container rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between"><span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">cloud</span></span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Calma</span></div>
+          <div><h3 class="font-title text-title-sm">Sonidos relajantes</h3><p class="font-body text-body-sm text-light-on-surface-variant">Lluvia, olas y calma</p></div>
+        </button>
+
+        <button type="button" data-cat="rutinas" data-go="paso-a-paso" class="act-card text-left bg-light-surface-container-lowest border border-warning-soft rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between"><span class="w-10 h-10 rounded-md bg-warning-soft text-warning flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span></span><span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-soft text-warning font-label text-label-sm">Rutinas</span></div>
+          <div><h3 class="font-title text-title-sm">Paso a paso</h3><p class="font-body text-body-sm text-light-on-surface-variant">Guía visual diaria</p></div>
+        </button>
+
+        <button type="button" data-cat="juegos" data-go="pizarra" class="act-card text-left bg-light-surface-container-lowest border border-light-primary-container rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between"><span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">palette</span></span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Creativo</span></div>
+          <div><h3 class="font-title text-title-sm">Pizarra creativa</h3><p class="font-body text-body-sm text-light-on-surface-variant">Dibuja lo que sientes</p></div>
+        </button>
+
+        <button type="button" data-cat="juegos" data-go="rompecabezas" class="act-card text-left bg-light-surface-container-lowest border border-light-primary-container rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between"><span class="w-10 h-10 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">extension</span></span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Juegos</span></div>
+          <div><h3 class="font-title text-title-sm">Rompecabezas</h3><p class="font-body text-body-sm text-light-on-surface-variant">Arma figuras sin apuro</p></div>
+        </button>
+
+        <button type="button" data-cat="juegos" data-mini="memotest" class="act-card text-left bg-light-surface-container-lowest border border-light-secondary-container rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between"><span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">grid_view</span></span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-secondary font-label text-label-sm">Juegos</span></div>
+          <div><h3 class="font-title text-title-sm">Memotest visual</h3><p class="font-body text-body-sm text-light-on-surface-variant">Parejas de animales</p></div>
+        </button>
+
+        <button type="button" data-cat="calma" data-mini="respirar" class="act-card text-left bg-light-surface-container-lowest border border-success-soft rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between"><span class="w-10 h-10 rounded-md bg-success-soft text-success flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">air</span></span><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-soft text-success font-label text-label-sm">Calma</span></div>
+          <div><h3 class="font-title text-title-sm">Respirar lento</h3><p class="font-body text-body-sm text-light-on-surface-variant">Juego con burbujas</p></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 9: PIZARRA CREATIVA ==================== -->
+    <section data-view="pizarra" class="view-pane hidden flex-1 flex flex-col pb-20">
+      <div class="px-page-margin py-gutter-sm bg-light-surface border-b border-light-outline-variant flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" data-mode="libre" class="draw-mode px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Libre</button>
+        <button type="button" data-mode="estrella" class="draw-mode px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Estrella</button>
+        <button type="button" data-mode="corazon" class="draw-mode px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Corazón</button>
+        <button type="button" data-mode="nube" class="draw-mode px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Nube</button>
+      </div>
+
+      <div class="flex-1 flex flex-col bg-light-surface-container-lowest relative">
+        <canvas id="draw-canvas" width="390" height="380" class="w-full flex-1 touch-none cursor-crosshair bg-light-surface-container-lowest"></canvas>
+        <p id="save-toast" class="hidden absolute top-3 left-1/2 -translate-x-1/2 px-gutter-lg py-gutter-xs rounded-full bg-success text-light-on-primary font-label text-label-md shadow-sm">¡Dibujo guardado!</p>
+      </div>
+
+      <div class="bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button type="button" data-color="#006884" aria-label="Azul océano" class="swatch w-9 h-9 rounded-full bg-nami-teal ring-2 ring-offset-2 ring-light-primary"></button>
+          <button type="button" data-color="#5CA2C6" aria-label="Celeste" class="swatch w-9 h-9 rounded-full bg-nami-sky"></button>
+          <button type="button" data-color="#4C44A2" aria-label="Violeta" class="swatch w-9 h-9 rounded-full bg-nami-violet"></button>
+          <button type="button" data-color="#0B704B" aria-label="Verde" class="swatch w-9 h-9 rounded-full bg-success"></button>
+          <button type="button" data-color="#F06A14" aria-label="Naranja" class="swatch w-9 h-9 rounded-full bg-nami-orange-bright"></button>
+          <button type="button" data-color="#FFFFFF" aria-label="Borrador" class="swatch w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">ink_eraser</span></button>
+        </div>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-size="3" aria-label="Fino" class="size-btn w-9 h-9 rounded-md bg-light-surface-container flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-light-on-surface"></span></button>
+            <button type="button" data-size="7" aria-label="Medio" class="size-btn w-9 h-9 rounded-md bg-light-primary-container border border-light-primary flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span></button>
+            <button type="button" data-size="14" aria-label="Grueso" class="size-btn w-9 h-9 rounded-md bg-light-surface-container flex items-center justify-center"><span class="w-4 h-4 rounded-full bg-light-on-surface"></span></button>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="undo-btn" type="button" aria-label="Deshacer" class="w-9 h-9 rounded-md bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span></button>
+            <button id="clear-btn" type="button" aria-label="Limpiar" class="w-9 h-9 rounded-md bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span></button>
+            <button id="save-btn" type="button" aria-label="Guardar" class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_added</span></button>
+          </div>
+        </div>
+        <button type="button" data-go="actividades" class="w-full py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg flex items-center justify-center gap-gutter-sm shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span> Volver a actividades
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 10: ROMPECABEZAS ==================== -->
+    <section data-view="rompecabezas" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface">T-Rex Tranquilo</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Toca dos tarjetas para intercambiarlas y armar el dibujo.</p>
+          <span id="puzzle-status" class="self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md tabular-nums">2 de 4 en su lugar</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoOCajyGvhLfHfOiJUT12HtugU3n_pgUsj7JO6atrOBQPQYldsS68q2blB4eWTKfTD5c9pSJkC3snYbGxBZsxU223nW2tayLFgrCy0J8qwC6sh6maj8T48RrF61C1WOuTAIEtvYQ1lItcGpx5xiYmIH3KszTvN8TZQUQRFKaFeVGT-R6AG6jMYpa5zhEph5FxIAOvVati46vOuoW4jia6k1LR3YTU3B7-NIi4_rAFAEKiPLg" alt="Modelo T-Rex" class="w-16 h-16 rounded-md object-cover border border-light-primary-container" data-stitch-original-src="9956bdc777708d88===../../images/trex_puzzle.jpg">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Modelo</span>
+        </div>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div id="puzzle-grid" class="grid grid-cols-2 gap-gutter-sm"></div>
+        <p id="puzzle-win" class="hidden text-center px-gutter-md py-gutter-sm rounded-md bg-success-soft text-success font-label text-label-md">¡Excelente, Lucas! Armaste el T-Rex Tranquilo.</p>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button id="shuffle-btn" type="button" class="py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span> Mezclar</button>
+          <button id="guide-btn" type="button" class="py-gutter-md rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span> Guía 1-4</button>
+        </div>
+        <button type="button" data-go="actividades" class="w-full py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg flex items-center justify-center gap-gutter-sm shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span> Volver a actividades
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 11: PASO A PASO ==================== -->
+    <section data-view="paso-a-paso" class="view-pane hidden flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" data-routine="manana" class="routine-tab py-gutter-sm px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">wb_sunny</span> Mañana</button>
+        <button type="button" data-routine="tarde" class="routine-tab py-gutter-sm px-gutter-md rounded-md bg-light-surface-container text-light-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">wb_twilight</span> Tarde</button>
+        <button type="button" data-routine="noche" class="routine-tab py-gutter-sm px-gutter-md rounded-md bg-light-surface-container text-light-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">bedtime</span> Noche</button>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span id="step-counter" class="font-label text-label-lg text-light-primary tabular-nums">Paso 1 de 4</span>
+          <span id="routine-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Rutina de Mañana</span>
+        </div>
+        <div id="step-bars" class="grid grid-cols-4 gap-gutter-xs"><div class="h-2 rounded-full bg-light-primary"></div><div class="h-2 rounded-full bg-light-primary-container"></div><div class="h-2 rounded-full bg-light-primary-container"></div><div class="h-2 rounded-full bg-light-primary-container"></div></div>
+      </div>
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-32 h-32 rounded-xl bg-light-primary-container/60 flex items-center justify-center"><span id="step-icon" class="material-symbols-outlined text-light-primary" style="font-size: 56px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span></div>
+        <span id="step-pill" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Paso 1</span>
+        <h2 id="step-title" class="font-headline text-headline-lg text-nami-teal">Lavarse la cara</h2>
+        <p id="step-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xs">Usa agua tibia y seca tu cara con la toalla suave.</p>
+        <div class="w-full grid grid-cols-2 gap-gutter-md pt-gutter-sm">
+          <button id="prev-step-btn" type="button" class="py-gutter-md rounded-md bg-light-surface-container text-light-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs">Anterior</button>
+          <button id="next-step-btn" type="button" class="py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs">¡Listo! Siguiente</button>
+        </div>
+      </div>
+
+      <div id="all-steps-grid" class="grid grid-cols-4 gap-gutter-sm"></div>
+
+      <button type="button" data-go="actividades" class="w-full py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg flex items-center justify-center gap-gutter-sm shadow-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span> Volver a actividades
+      </button>
+    </section>
+
+    <!-- ==================== SHARED FAMILY BOTTOM NAV ==================== -->
+    <nav id="family-nav" aria-label="Navegación familiar" class="hidden fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+      <button type="button" data-go="inicio" class="nav-item flex flex-col items-center gap-gutter-xs text-light-primary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span><span class="font-label text-label-sm">Inicio</span></button>
+      <button type="button" data-go="organizacion" class="nav-item flex flex-col items-center gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">sort_by_alpha</span><span class="font-label text-label-sm">Organiz.</span></button>
+      <button type="button" data-go="comunidad" class="nav-item flex flex-col items-center gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span><span class="font-label text-label-sm">Comunidad</span></button>
+      <button type="button" data-go="progreso" class="nav-item flex flex-col items-center gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">star</span><span class="font-label text-label-sm">Activ.</span></button>
+      <button type="button" data-go="perfil-familia" class="nav-item flex flex-col items-center gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span><span class="font-label text-label-sm">Perfil</span></button>
+    </nav>
+
+    <!-- ==================== SHARED CHILD BOTTOM NAV ==================== -->
+    <nav id="child-nav" aria-label="Navegación infantil" class="hidden fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+      <button type="button" data-go="inicio" class="nav-item flex flex-col items-center gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span><span class="font-label text-label-sm">Inicio</span></button>
+      <button type="button" data-go="organizacion" class="nav-item flex flex-col items-center gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">sort_by_alpha</span><span class="font-label text-label-sm">Organiz.</span></button>
+      <button type="button" data-go="perfil-familia" class="nav-item flex flex-col items-center gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">family_restroom</span><span class="font-label text-label-sm">Familia</span></button>
+      <button type="button" data-go="actividades" class="nav-item flex flex-col items-center gap-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">star</span><span class="font-label text-label-sm">Activ.</span></button>
+      <button type="button" data-go="perfil-lucas" class="nav-item flex flex-col items-center gap-gutter-xs text-light-primary"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span><span class="font-label text-label-sm">Perfil</span></button>
+    </nav>
+
+    <!-- ==================== MODALS (Notifications, Mini-Activities, New Post) ==================== -->
+    <div id="notif-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-end justify-center">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-t-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Notificaciones</h2><button id="close-notif" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+        <div class="p-gutter-md rounded-md bg-light-primary-container text-light-on-primary-container"><p class="font-title text-title-sm">Recordatorio de turno</p><p class="font-body text-body-sm">Fonoaudiología con Dra. Clara Méndez el 12 Oct a las 15:30 hs.</p></div>
+      </div>
+    </div>
+
+    <div id="mini-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-center justify-center p-gutter-lg">
+      <div class="w-full max-w-sm bg-light-surface-container-lowest rounded-xl p-gutter-xl shadow-lg flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-full flex items-center justify-between"><h2 id="mini-title" class="font-title text-title-lg text-nami-teal">Actividad</h2><button id="close-mini" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+        <div id="mini-body" class="w-full flex flex-col items-center gap-gutter-md py-gutter-md"></div>
+        <button id="mini-done-btn" type="button" class="w-full bg-light-primary text-light-on-primary py-gutter-md rounded-md font-label text-label-lg">Listo</button>
+      </div>
+    </div>
+
+    <div id="post-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-end justify-center">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-t-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between"><h2 class="font-title text-title-lg">Nueva publicación</h2><button id="close-post-modal" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+        <textarea id="new-post-text" rows="3" placeholder="Comparte una duda o consejo con otras familias..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md font-body text-body-md"></textarea>
+        <button id="submit-post-btn" type="button" class="w-full bg-light-secondary text-light-on-secondary py-gutter-md rounded-md font-label text-label-lg">Publicar en el foro</button>
+      </div>
+    </div>
+
+    <div id="turno-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-end justify-center">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-t-xl p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-light-on-surface">Nuevo Turno</h2>
+          <button id="close-turno-modal" type="button" aria-label="Cerrar" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <input id="new-turno-title" type="text" placeholder="Ej. Terapia de Lenguaje" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-md font-body text-body-md">
+        <input id="new-turno-doc" type="text" placeholder="Ej. 11:00 - Lic. Sofía Paz" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-md font-body text-body-md">
+        <button id="save-turno-btn" type="button" class="w-full bg-light-primary text-light-on-primary py-gutter-md rounded-md font-label text-label-lg">Guardar turno</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="9956bdc777708d88===../../images/trex_puzzle.jpg">
+    (function () {
+      const childViews = new Set(['perfil-lucas', 'actividades', 'pizarra', 'rompecabezas', 'paso-a-paso']);
+      const familyViews = new Set(['inicio', 'organizacion', 'comunidad', 'progreso', 'perfil-familia']);
+      const childMeta = {
+        'perfil-lucas': { title: 'Perfil de Lucas', sub: '', badge: false, back: 'perfil-familia' },
+        'actividades': { title: 'Actividades', sub: 'Espacio tranquilo de Lucas', badge: false, back: 'perfil-lucas' },
+        'pizarra': { title: 'Pizarra Creativa', sub: '', badge: true, back: 'actividades' },
+        'rompecabezas': { title: 'Rompecabezas', sub: '', badge: false, back: 'actividades' },
+        'paso-a-paso': { title: 'Paso a Paso', sub: 'Guía visual de rutinas', badge: false, back: 'actividades' }
+      };
+
+      let currentView = 'bienvenido';
+
+      function navigate(view) {
+        currentView = view;
+        document.querySelectorAll('.view-pane').forEach(function (pane) {
+          pane.classList.toggle('hidden', pane.dataset.view !== view);
+        });
+
+        const isFamily = familyViews.has(view);
+        const isChild = childViews.has(view);
+
+        document.getElementById('family-header').classList.toggle('hidden', !isFamily);
+        document.getElementById('family-nav').classList.toggle('hidden', !isFamily);
+        document.getElementById('child-header').classList.toggle('hidden', !isChild);
+        document.getElementById('child-nav').classList.toggle('hidden', !isChild);
+
+        if (isChild) {
+          const m = childMeta[view];
+          document.getElementById('child-header-title').textContent = m.title;
+          const sub = document.getElementById('child-header-sub');
+          sub.textContent = m.sub;
+          sub.classList.toggle('hidden', !m.sub);
+          document.getElementById('child-header-badge').classList.toggle('hidden', !m.badge);
+          document.getElementById('child-back-btn').onclick = function () { navigate(m.back); };
+        }
+
+        document.querySelectorAll('.nav-item').forEach(function (item) {
+          const active = item.dataset.go === view || (view === 'pizarra' || view === 'rompecabezas' || view === 'paso-a-paso') && item.dataset.go === 'actividades';
+          item.classList.toggle('text-light-primary', active);
+          item.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-go]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          navigate(el.dataset.go);
+        });
+      });
+
+      // Login password toggle
+      const pw = document.getElementById('login-password');
+      document.getElementById('toggle-password').addEventListener('click', function () {
+        const isPw = pw.type === 'password';
+        pw.type = isPw ? 'text' : 'password';
+        document.getElementById('eye-icon').textContent = isPw ? 'visibility_off' : 'visibility';
+      });
+
+      // Inicio: activity toggle & like
+      let doneToday = 2;
+      document.getElementById('toggle-activity-btn').addEventListener('click', function () {
+        doneToday = doneToday === 2 ? 3 : 2;
+        const pct = Math.round((doneToday / 3) * 100);
+        document.getElementById('today-count').textContent = doneToday + ' de 3 completas';
+        document.getElementById('daily-progress-bar').style.width = pct + '%';
+        document.getElementById('daily-progress-pct').textContent = pct + '%';
+      });
+
+      let homeLiked = false;
+      document.getElementById('like-post-btn').addEventListener('click', function () {
+        homeLiked = !homeLiked;
+        document.getElementById('like-post-count').textContent = homeLiked ? '9' : '8';
+        this.classList.toggle('text-light-error', homeLiked);
+      });
+
+      document.getElementById('notif-btn').addEventListener('click', function () { document.getElementById('notif-modal').classList.remove('hidden'); });
+      document.getElementById('close-notif').addEventListener('click', function () { document.getElementById('notif-modal').classList.add('hidden'); });
+
+      // Organización: calendar & confirm
+      document.querySelectorAll('.day-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.day-btn').forEach(function (b) {
+            b.className = 'day-btn flex flex-col items-center py-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface';
+          });
+          btn.className = 'day-btn flex flex-col items-center py-gutter-md rounded-lg border border-light-primary bg-light-primary text-light-on-primary shadow-sm';
+        });
+      });
+
+      let turnoConfirmed = false;
+      document.getElementById('confirm-btn-1').addEventListener('click', function () {
+        if (turnoConfirmed) return;
+        turnoConfirmed = true;
+        const b = document.getElementById('badge-turno-1');
+        b.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-soft text-warning font-label text-label-sm';
+        b.textContent = 'CONFIRMADO';
+        this.textContent = 'Asistencia confirmada';
+        this.className = 'flex-1 bg-success-soft text-success px-gutter-lg py-gutter-md rounded-md font-label text-label-lg';
+        document.getElementById('pending-count').textContent = String(Math.max(0, Number(document.getElementById('pending-count').textContent) - 1));
+        document.getElementById('completed-count').textContent = String(Number(document.getElementById('completed-count').textContent) + 1);
+      });
+
+      const turnoModal = document.getElementById('turno-modal');
+      document.getElementById('add-turno-fab').addEventListener('click', function () { turnoModal.classList.remove('hidden'); });
+      document.getElementById('close-turno-modal').addEventListener('click', function () { turnoModal.classList.add('hidden'); });
+      document.getElementById('save-turno-btn').addEventListener('click', function () {
+        const titleInput = document.getElementById('new-turno-title');
+        const docInput = document.getElementById('new-turno-doc');
+        const title = titleInput.value.trim() || 'Consulta de Seguimiento';
+        const doc = docInput.value.trim() || '17:00 - Lic. Marcos Silva';
+        const list = document.getElementById('appointments-list');
+        const card = document.createElement('article');
+        card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md';
+        card.innerHTML = '<header class="flex items-center justify-between gap-gutter-sm"><span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Organización</span><span class="status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">CONFIRMAR</span></header><div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-lg text-light-on-surface"></h3><p class="font-body text-body-md text-light-on-surface-variant flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">schedule</span><span class="doc-text tabular-nums"></span></p></div><footer class="flex items-center gap-gutter-sm"><button type="button" class="confirm-new-btn flex-1 bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-md font-label text-label-lg hover:opacity-95">Confirmar asistencia</button></footer>';
+        card.querySelector('h3').textContent = title;
+        card.querySelector('.doc-text').textContent = doc;
+        const newConfirmBtn = card.querySelector('.confirm-new-btn');
+        const newBadge = card.querySelector('.status-badge');
+        let newConfirmed = false;
+        newConfirmBtn.addEventListener('click', function () {
+          if (newConfirmed) return;
+          newConfirmed = true;
+          newBadge.className = 'status-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-soft text-warning font-label text-label-sm';
+          newBadge.textContent = 'CONFIRMADO';
+          newConfirmBtn.textContent = 'Asistencia confirmada';
+          newConfirmBtn.className = 'flex-1 bg-success-soft text-success px-gutter-lg py-gutter-md rounded-md font-label text-label-lg';
+          document.getElementById('pending-count').textContent = String(Math.max(0, Number(document.getElementById('pending-count').textContent) - 1));
+          document.getElementById('completed-count').textContent = String(Number(document.getElementById('completed-count').textContent) + 1);
+        });
+        list.prepend(card);
+        document.getElementById('pending-count').textContent = String(Number(document.getElementById('pending-count').textContent) + 1);
+        titleInput.value = '';
+        docInput.value = '';
+        turnoModal.classList.add('hidden');
+      });
+
+      // Comunidad: accordions, tips, chat, post
+      document.querySelectorAll('.acc-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('acc-' + btn.dataset.acc).classList.toggle('hidden');
+        });
+      });
+      const tips = {
+        comida: { badge: 'Comida', author: 'Por Clara T.', text: 'Usar platos con divisiones evita que los sabores y texturas se mezclen; da tranquilidad al probar alimentos nuevos.' },
+        habitos: { badge: 'Hábitos', author: 'Por Martín C.', text: 'Un temporizador visual de arena ayuda a cerrar el tiempo de pantalla sin sorpresas.' },
+        gustos: { badge: 'Gustos', author: 'Por Valeria P.', text: 'Dejar que elija entre dos remeras suaves le da autonomía sin abrumarlo.' },
+        sensorial: { badge: 'Sensorial', author: 'Por Diego L.', text: 'Llevar auriculares reductores de ruido en salidas al súper hace una diferencia enorme.' }
+      };
+      document.querySelectorAll('.tip-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const d = tips[chip.dataset.tip];
+          document.getElementById('tip-badge').textContent = d.badge;
+          document.getElementById('tip-author').textContent = d.author;
+          document.getElementById('tip-text').textContent = d.text;
+        });
+      });
+      document.getElementById('chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const inp = document.getElementById('chat-input');
+        const msg = inp.value.trim();
+        if (!msg) return;
+        const b = document.createElement('div');
+        b.className = 'bg-light-primary text-light-on-primary rounded-md p-gutter-sm self-end max-w-[85%] font-body text-body-sm';
+        b.textContent = msg;
+        document.getElementById('chat-messages').appendChild(b);
+        inp.value = '';
+      });
+      document.getElementById('open-post-modal').addEventListener('click', function () { document.getElementById('post-modal').classList.remove('hidden'); });
+      document.getElementById('close-post-modal').addEventListener('click', function () { document.getElementById('post-modal').classList.add('hidden'); });
+      document.getElementById('submit-post-btn').addEventListener('click', function () {
+        const txt = document.getElementById('new-post-text').value.trim();
+        if (!txt) return;
+        const card = document.createElement('article');
+        card.className = 'searchable-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm';
+        card.innerHTML = '<p class="font-title text-title-sm">Familia Cardoso • Ahora</p><p class="font-body text-body-md"></p>';
+        card.querySelectorAll('p')[1].textContent = txt;
+        document.getElementById('posts-container').prepend(card);
+        document.getElementById('new-post-text').value = '';
+        document.getElementById('post-modal').classList.add('hidden');
+      });
+
+      // Progreso bar chart
+      document.querySelectorAll('.bar-btn').forEach(function (b) {
+        b.addEventListener('click', function () { document.getElementById('bar-detail').textContent = b.dataset.info; });
+      });
+
+      // Perfil Lucas routines & mood
+      document.querySelectorAll('.routine-check').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.routine-card');
+          const done = card.dataset.done === 'true';
+          card.dataset.done = done ? 'false' : 'true';
+          btn.className = !done
+            ? 'routine-check w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center'
+            : 'routine-check w-9 h-9 rounded-full border-2 border-light-outline-variant bg-light-surface-container-lowest text-transparent flex items-center justify-center';
+          const count = document.querySelectorAll('.routine-card[data-done="true"]').length;
+          document.getElementById('rutinas-counter').textContent = count + ' de 3 listas';
+        });
+      });
+      document.querySelectorAll('.mood-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.mood-btn').forEach(function (b) { b.className = 'mood-btn p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low flex items-center gap-gutter-sm font-label text-label-lg'; });
+          btn.className = 'mood-btn p-gutter-md rounded-md border-2 border-light-primary bg-light-primary-container/30 flex items-center gap-gutter-sm font-label text-label-lg';
+          document.getElementById('mood-feedback').textContent = btn.dataset.mood;
+        });
+      });
+
+      // Actividades filter & mini-modals
+      document.querySelectorAll('.act-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.dataset.cat;
+          document.querySelectorAll('.act-card').forEach(function (c) { c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat); });
+        });
+      });
+      document.querySelectorAll('[data-mini]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const k = btn.dataset.mini;
+          const body = document.getElementById('mini-body');
+          document.getElementById('mini-title').textContent = k === 'respirar' ? 'Respirar lento' : k === 'sonidos' ? 'Sonidos relajantes' : 'Memotest visual';
+          if (k === 'respirar') {
+            body.innerHTML = '<div id="breath-circle" class="w-28 h-28 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center transition-transform duration-surface-enter"><span class="font-title text-title-md">Inhala</span></div><button id="breath-step" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-success-soft text-success font-label text-label-md">Cambiar ritmo</button>';
+            let inh = true;
+            document.getElementById('breath-step').addEventListener('click', function () {
+              inh = !inh;
+              const c = document.getElementById('breath-circle');
+              c.style.transform = inh ? 'scale(1)' : 'scale(1.18)';
+              c.querySelector('span').textContent = inh ? 'Exhala suave' : 'Inhala lento';
+            });
+          } else if (k === 'sonidos') {
+            body.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">Reproduciendo lluvia suave a volumen bajo.</p>';
+          } else {
+            body.innerHTML = '<div class="grid grid-cols-4 gap-gutter-sm w-full"><button type="button" class="memo-card h-12 rounded-md bg-light-secondary-container text-light-secondary font-title">?</button><button type="button" class="memo-card h-12 rounded-md bg-light-secondary-container text-light-secondary font-title">?</button><button type="button" class="memo-card h-12 rounded-md bg-light-secondary-container text-light-secondary font-title">?</button><button type="button" class="memo-card h-12 rounded-md bg-light-secondary-container text-light-secondary font-title">?</button></div>';
+            const ic = ['pets', 'cruelty_free', 'pets', 'cruelty_free'];
+            body.querySelectorAll('.memo-card').forEach(function (m, i) { m.addEventListener('click', function () { m.innerHTML = '<span class="material-symbols-outlined">' + ic[i] + '</span>'; }); });
+          }
+          document.getElementById('mini-modal').classList.remove('hidden');
+        });
+      });
+      document.getElementById('close-mini').addEventListener('click', function () { document.getElementById('mini-modal').classList.add('hidden'); });
+      document.getElementById('mini-done-btn').addEventListener('click', function () { document.getElementById('mini-modal').classList.add('hidden'); });
+
+      // Pizarra Creativa
+      const canvas = document.getElementById('draw-canvas');
+      const ctx = canvas.getContext('2d');
+      let dColor = '#006884', dSize = 7, dMode = 'libre', isDrawing = false;
+      const dHist = [];
+      function saveH() { if (dHist.length > 10) dHist.shift(); dHist.push(ctx.getImageData(0, 0, canvas.width, canvas.height)); }
+      function pos(e) { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) }; }
+      canvas.addEventListener('pointerdown', function (e) {
+        saveH();
+        const p = pos(e);
+        if (dMode !== 'libre') {
+          ctx.fillStyle = dColor; ctx.font = (dSize * 5 + 16) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(dMode === 'estrella' ? '★' : dMode === 'corazon' ? '♥' : '☁', p.x, p.y);
+          return;
+        }
+        isDrawing = true; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineCap = 'round'; ctx.strokeStyle = dColor; ctx.lineWidth = dSize;
+      });
+      canvas.addEventListener('pointermove', function (e) { if (!isDrawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      window.addEventListener('pointerup', function () { isDrawing = false; });
+      document.querySelectorAll('.swatch').forEach(function (s) { s.addEventListener('click', function () { dColor = s.dataset.color; }); });
+      document.querySelectorAll('.size-btn').forEach(function (b) { b.addEventListener('click', function () { dSize = Number(b.dataset.size); }); });
+      document.querySelectorAll('.draw-mode').forEach(function (m) { m.addEventListener('click', function () { dMode = m.dataset.mode; }); });
+      document.getElementById('undo-btn').addEventListener('click', function () { if (dHist.length) ctx.putImageData(dHist.pop(), 0, 0); });
+      document.getElementById('clear-btn').addEventListener('click', function () { saveH(); ctx.clearRect(0, 0, canvas.width, canvas.height); });
+      document.getElementById('save-btn').addEventListener('click', function () {
+        const t = document.getElementById('save-toast'); t.classList.remove('hidden'); setTimeout(function () { t.classList.add('hidden'); }, 1500);
+      });
+
+      // Rompecabezas
+      const pPos = ['0% 0%', '100% 0%', '0% 100%', '100% 100%'];
+      let pTiles = [0, 2, 1, 3], pSel = null, pGuide = true;
+      function renderPuzzle() {
+        const g = document.getElementById('puzzle-grid'); g.innerHTML = ''; let ok = 0;
+        pTiles.forEach(function (piece, idx) {
+          if (piece === idx) ok++;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'relative aspect-square rounded-lg overflow-hidden border-2 ' + (pSel === idx ? 'border-light-primary scale-95' : piece === idx ? 'border-success' : 'border-light-outline-variant');
+          b.style.backgroundImage = "url('https://lh3.googleusercontent.com/aida/ALJJyrBoOCajyGvhLfHfOiJUT12HtugU3n_pgUsj7JO6atrOBQPQYldsS68q2blB4eWTKfTD5c9pSJkC3snYbGxBZsxU223nW2tayLFgrCy0J8qwC6sh6maj8T48RrF61C1WOuTAIEtvYQ1lItcGpx5xiYmIH3KszTvN8TZQUQRFKaFeVGT-R6AG6jMYpa5zhEph5FxIAOvVati46vOuoW4jia6k1LR3YTU3B7-NIi4_rAFAEKiPLg')";
+          b.style.backgroundSize = '200% 200%';
+          b.style.backgroundPosition = pPos[piece];
+          if (pGuide) {
+            const n = document.createElement('span');
+            n.className = 'absolute top-2 left-2 w-6 h-6 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-sm flex items-center justify-center';
+            n.textContent = String(piece + 1);
+            b.appendChild(n);
+          }
+          b.addEventListener('click', function () {
+            if (pSel === null) pSel = idx;
+            else if (pSel === idx) pSel = null;
+            else { const t = pTiles[pSel]; pTiles[pSel] = pTiles[idx]; pTiles[idx] = t; pSel = null; }
+            renderPuzzle();
+          });
+          g.appendChild(b);
+        });
+        document.getElementById('puzzle-status').textContent = ok + ' de 4 en su lugar';
+        document.getElementById('puzzle-win').classList.toggle('hidden', ok !== 4);
+      }
+      document.getElementById('shuffle-btn').addEventListener('click', function () { pTiles = [2, 0, 3, 1]; pSel = null; renderPuzzle(); });
+      document.getElementById('guide-btn').addEventListener('click', function () { pGuide = !pGuide; renderPuzzle(); });
+      renderPuzzle();
+
+      // Paso a Paso
+      const rData = {
+        manana: { label: 'Rutina de Mañana', steps: [{ short: 'Cara', title: 'Lavarse la cara', desc: 'Usa agua tibia y seca tu cara con la toalla suave.', icon: 'water_drop' }, { short: 'Dientes', title: 'Cepillar los dientes', desc: 'Cepilla arriba y abajo contando despacito.', icon: 'clean_hands' }, { short: 'Ropa', title: 'Elegir la ropa', desc: 'Ponte tu remera cómoda y zapatillas.', icon: 'checkroom' }, { short: 'Desayuno', title: 'Desayunar tranquilo', desc: 'Disfruta tu desayuno sin apuros.', icon: 'bakery_dining' }] },
+        tarde: { label: 'Rutina de Tarde', steps: [{ short: 'Mochila', title: 'Guardar la mochila', desc: 'Deja la mochila en su lugar.', icon: 'backpack' }, { short: 'Merienda', title: 'Tomar la merienda', desc: 'Siéntate tranquilo a merendar.', icon: 'local_cafe' }, { short: 'Juego', title: 'Juego libre', desc: 'Elige tu rompecabezas o pizarra.', icon: 'toys' }, { short: 'Orden', title: 'Ordenar juguetes', desc: 'Guarda cada juguete en su caja.', icon: 'inventory_2' }] },
+        noche: { label: 'Rutina de Noche', steps: [{ short: 'Baño', title: 'Baño tibio', desc: 'Agua calentita y luz suave.', icon: 'bathtub' }, { short: 'Pijama', title: 'Poner el pijama', desc: 'Ponte tu pijama suave preferido.', icon: 'checkroom' }, { short: 'Cuento', title: 'Leer un cuento', desc: 'Comparte una historia en familia.', icon: 'menu_book' }, { short: 'Dormir', title: 'A descansar', desc: 'Cerramos los ojos despacito.', icon: 'bedtime' }] }
+      };
+      let rKey = 'manana', rStep = 0;
+      function renderSteps() {
+        const r = rData[rKey], s = r.steps[rStep];
+        document.getElementById('step-counter').textContent = 'Paso ' + (rStep + 1) + ' de 4';
+        document.getElementById('routine-badge').textContent = r.label;
+        document.getElementById('step-icon').textContent = s.icon;
+        document.getElementById('step-pill').textContent = 'Paso ' + (rStep + 1);
+        document.getElementById('step-title').textContent = s.title;
+        document.getElementById('step-desc').textContent = s.desc;
+        const bars = document.getElementById('step-bars').children;
+        for (let i = 0; i < 4; i++) bars[i].className = i <= rStep ? 'h-2 rounded-full bg-light-primary' : 'h-2 rounded-full bg-light-primary-container';
+        const g = document.getElementById('all-steps-grid'); g.innerHTML = '';
+        r.steps.forEach(function (st, idx) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'p-gutter-sm rounded-lg flex flex-col items-center gap-gutter-xs border ' + (idx === rStep ? 'border-light-primary bg-light-primary-container/50 text-light-primary' : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant');
+          b.innerHTML = '<span class="font-label text-label-sm">' + (idx + 1) + '. ' + st.short + '</span>';
+          b.addEventListener('click', function () { rStep = idx; renderSteps(); });
+          g.appendChild(b);
+        });
+      }
+      document.querySelectorAll('.routine-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () { rKey = tab.dataset.routine; rStep = 0; renderSteps(); });
+      });
+      document.getElementById('prev-step-btn').addEventListener('click', function () { if (rStep > 0) { rStep--; renderSteps(); } });
+      document.getElementById('next-step-btn').addEventListener('click', function () { rStep = (rStep + 1) % 4; renderSteps(); });
+      renderSteps();
+    })();
+  </script>
+
+
+</body></html>

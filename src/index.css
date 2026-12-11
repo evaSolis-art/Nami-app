@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nami-teal: #006884;
+  --color-nami-teal-soft: #DFF4FF;
+  --color-nami-sky: #5CA2C6;
+  --color-nami-violet: #4C44A2;
+  --color-nami-violet-soft: #EEF0FA;
+  --color-nami-orange: #C94B00;
+  --color-nami-orange-bright: #F06A14;
+  --color-success: #0B704B;
+  --color-success-soft: #DCF5EA;
+  --color-warning: #A24E0B;
+  --color-warning-soft: #FFF0E2;
+
+  --color-light-primary: #006884;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #DFF4FF;
+  --color-light-on-primary-container: #003545;
+  --color-light-secondary: #4C44A2;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #EEF0FA;
+  --color-light-on-secondary-container: #2A1F7F;
+  --color-light-tertiary: #C94B00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFEDE6;
+  --color-light-on-tertiary-container: #562000;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F7FAFC;
+  --color-light-on-background: #181C1E;
+  --color-light-surface: #F7FAFC;
+  --color-light-surface-dim: #E6ECEF;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F5F8;
+  --color-light-surface-container: #E9F0F4;
+  --color-light-surface-container-high: #E0E8ED;
+  --color-light-surface-container-highest: #D5E0E6;
+  --color-light-on-surface: #181C1E;
+  --color-light-surface-variant: #DBE4E9;
+  --color-light-on-surface-variant: #4F5B62;
+  --color-light-outline: #6F787D;
+  --color-light-outline-variant: #D5E1E8;
+  --color-light-inverse-surface: #2D3133;
+  --color-light-inverse-on-surface: #EFF1F3;
+  --color-light-inverse-primary: #86D0F0;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Varela Round", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-page-margin: 16px;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    user-select: none;
+  }
+}
+
+/* Custom typography helper classes matching Stitch design tokens */
+.text-display-lg-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+.text-headline-md {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.15px;
+  font-weight: 700;
+}
+.text-title-lg {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+.text-title-sm {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.text-body-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+.text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.25px;
+  font-weight: 600;
+}
+
+/* Calm visual mode reduces motion and softens high-contrast edges */
+.calm-mode *,
+.calm-mode *::before,
+.calm-mode *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
+
+.calm-mode {
+  filter: saturate(0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
